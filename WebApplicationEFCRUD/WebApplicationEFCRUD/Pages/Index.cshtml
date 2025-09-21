@@ -1,0 +1,36 @@
+@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model WebApplicationEFCRUD.Pages.Index
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Test DAtabase</title>
+</head>
+<body>
+<div>
+    <h2>Users List</h2>
+    <p><a href="/Create">Add User</a></p>
+    <table>
+        <tr><th>Name</th><th>Age</th></tr>
+        @foreach (var user in Model.Users)
+        {
+            <tr><td>@user.Name</td><td>@user.Age</td>
+                <td>
+                    <form method="post">
+                        <a asp-page="Edit" asp-route-id="@user.Id">Edit</a>
+                        <button type="submit" asp-page-handler="delete" asp-route-id="@user.Id">
+                            Delete
+                        </button>
+                    </form>
+                </td></tr>
+        }
+    </table>
+</div>
+</body>
+</html>
